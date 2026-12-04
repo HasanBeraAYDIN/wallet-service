@@ -1,0 +1,39 @@
+package com.hasanbera.wallet_service.service;
+
+import com.hasanbera.wallet_service.dto.CreateWalletRequest;
+import com.hasanbera.wallet_service.dto.WalletResponse;
+import com.hasanbera.wallet_service.entity.User;
+import com.hasanbera.wallet_service.entity.Wallet;
+import com.hasanbera.wallet_service.repository.UserRepository;
+import com.hasanbera.wallet_service.repository.WalletRepository;
+import org.springframework.stereotype.Service;
+
+@Service
+public class WalletService {
+
+    private final WalletRepository walletRepository;
+    private final UserRepository userRepository;
+
+    public WalletService(WalletRepository walletRepository, UserRepository userRepository) {
+        this.walletRepository = walletRepository;
+        this.userRepository = userRepository;
+    }
+
+    public WalletResponse create(CreateWalletRequest request) {
+        User user = userRepository.findById(request.userId())
+                .orElseThrow(() -> new IllegalArgumentException("Kullanıcı bulunamadı"));
+
+        Wallet wallet = new Wallet();
+        wallet.setUser(user);
+
+        Wallet saved = walletRepository.save(wallet);
+        return WalletResponse.from(saved);
+    }
+
+    public WalletResponse getById(Long id) {
+        Wallet wallet = walletRepository.findById(id)
+                .orElseThrow(() -> new IllegalArgumentException("Cüzdan bulunamadı"));
+
+        return WalletResponse.from(wallet);
+    }
+}
