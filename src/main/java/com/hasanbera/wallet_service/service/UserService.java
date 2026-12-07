@@ -3,6 +3,7 @@ package com.hasanbera.wallet_service.service;
 import com.hasanbera.wallet_service.dto.CreateUserRequest;
 import com.hasanbera.wallet_service.dto.UserResponse;
 import com.hasanbera.wallet_service.entity.User;
+import com.hasanbera.wallet_service.exception.DuplicateResourceException;
 import com.hasanbera.wallet_service.repository.UserRepository;
 import org.springframework.stereotype.Service;
 
@@ -17,7 +18,7 @@ public class UserService {
 
     public UserResponse create(CreateUserRequest request) {
         if (userRepository.existsByEmail(request.email())) {
-            throw new IllegalArgumentException("Bu email adresi zaten kayıtlı!");
+            throw new DuplicateResourceException("Bu email adresi zaten kayıtlı!");
         }
 
         User user = new User();

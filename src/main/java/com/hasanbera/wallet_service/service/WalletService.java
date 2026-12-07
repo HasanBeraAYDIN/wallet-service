@@ -4,6 +4,7 @@ import com.hasanbera.wallet_service.dto.CreateWalletRequest;
 import com.hasanbera.wallet_service.dto.WalletResponse;
 import com.hasanbera.wallet_service.entity.User;
 import com.hasanbera.wallet_service.entity.Wallet;
+import com.hasanbera.wallet_service.exception.ResourceNotFoundException;
 import com.hasanbera.wallet_service.repository.UserRepository;
 import com.hasanbera.wallet_service.repository.WalletRepository;
 import org.springframework.stereotype.Service;
@@ -21,7 +22,7 @@ public class WalletService {
 
     public WalletResponse create(CreateWalletRequest request) {
         User user = userRepository.findById(request.userId())
-                .orElseThrow(() -> new IllegalArgumentException("Kullanıcı bulunamadı"));
+                .orElseThrow(() -> new ResourceNotFoundException("Kullanıcı bulunamadı"));
 
         Wallet wallet = new Wallet();
         wallet.setUser(user);
@@ -32,7 +33,7 @@ public class WalletService {
 
     public WalletResponse getById(Long id) {
         Wallet wallet = walletRepository.findById(id)
-                .orElseThrow(() -> new IllegalArgumentException("Cüzdan bulunamadı"));
+                .orElseThrow(() -> new ResourceNotFoundException("Cüzdan bulunamadı"));
 
         return WalletResponse.from(wallet);
     }
