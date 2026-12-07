@@ -7,7 +7,10 @@ import com.hasanbera.wallet_service.entity.Wallet;
 import com.hasanbera.wallet_service.exception.ResourceNotFoundException;
 import com.hasanbera.wallet_service.repository.UserRepository;
 import com.hasanbera.wallet_service.repository.WalletRepository;
+import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Service;
+
+import java.math.BigDecimal;
 
 @Service
 public class WalletService {
@@ -37,4 +40,12 @@ public class WalletService {
 
         return WalletResponse.from(wallet);
     }
+    @Transactional
+    public WalletResponse deposit(Long id, BigDecimal amount){
+        Wallet wallet = walletRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Cüzdan bulunamadı"));
+        wallet.deposit(amount);
+        return WalletResponse.from(wallet);
+    }
+
 }

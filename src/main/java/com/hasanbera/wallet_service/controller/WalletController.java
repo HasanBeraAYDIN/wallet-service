@@ -1,9 +1,11 @@
 package com.hasanbera.wallet_service.controller;
 
 import com.hasanbera.wallet_service.dto.CreateWalletRequest;
+import com.hasanbera.wallet_service.dto.DepositRequest;
 import com.hasanbera.wallet_service.dto.WalletResponse;
 import com.hasanbera.wallet_service.service.WalletService;
 import jakarta.validation.Valid;
+import org.apache.coyote.Response;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -32,6 +34,11 @@ public class WalletController {
     @GetMapping("/{id}")
     public ResponseEntity<WalletResponse> getById(@PathVariable Long id) {
         WalletResponse response = walletService.getById(id);
+        return ResponseEntity.ok(response);
+    }
+    @PostMapping("/{id}/deposits")
+    public ResponseEntity<WalletResponse> deposit(@PathVariable Long id,@Valid @RequestBody DepositRequest request){
+        WalletResponse response = walletService.deposit(id,request.amount());
         return ResponseEntity.ok(response);
     }
 }

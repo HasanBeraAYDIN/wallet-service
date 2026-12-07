@@ -1,6 +1,7 @@
 package com.hasanbera.wallet_service.entity;
 
 import jakarta.persistence.*;
+import jakarta.transaction.Transactional;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
@@ -52,5 +53,9 @@ public class Wallet {
 
     public void setUser(User user) {
         this.user = user;
+    }
+
+    public void deposit(BigDecimal amount){
+        balance = balance.add(amount);
     }
 }
