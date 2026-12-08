@@ -3,6 +3,7 @@ package com.hasanbera.wallet_service.controller;
 import com.hasanbera.wallet_service.dto.CreateWalletRequest;
 import com.hasanbera.wallet_service.dto.DepositRequest;
 import com.hasanbera.wallet_service.dto.WalletResponse;
+import com.hasanbera.wallet_service.dto.WithdrawRequest;
 import com.hasanbera.wallet_service.service.WalletService;
 import jakarta.validation.Valid;
 import org.apache.coyote.Response;
@@ -39,6 +40,11 @@ public class WalletController {
     @PostMapping("/{id}/deposits")
     public ResponseEntity<WalletResponse> deposit(@PathVariable Long id,@Valid @RequestBody DepositRequest request){
         WalletResponse response = walletService.deposit(id,request.amount());
+        return ResponseEntity.ok(response);
+    }
+    @PostMapping("/{id}/withdrawals")
+    public ResponseEntity<WalletResponse> withdraw(@PathVariable Long id, @Valid @RequestBody WithdrawRequest request){
+        WalletResponse response = walletService.withdraw(id,request.amount());
         return ResponseEntity.ok(response);
     }
 }

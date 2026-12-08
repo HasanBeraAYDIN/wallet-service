@@ -47,5 +47,12 @@ public class WalletService {
         wallet.deposit(amount);
         return WalletResponse.from(wallet);
     }
+    @Transactional
+    public WalletResponse withdraw(Long id, BigDecimal amount){
+        Wallet wallet = walletRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Cüzdan bulunamadı"));
+        wallet.withdraw(amount);
+        return WalletResponse.from(wallet);
+    }
 
 }

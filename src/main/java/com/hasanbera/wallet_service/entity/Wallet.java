@@ -1,5 +1,6 @@
 package com.hasanbera.wallet_service.entity;
 
+import com.hasanbera.wallet_service.exception.InsufficientBalanceException;
 import jakarta.persistence.*;
 import jakarta.transaction.Transactional;
 
@@ -57,5 +58,13 @@ public class Wallet {
 
     public void deposit(BigDecimal amount){
         balance = balance.add(amount);
+    }
+
+    public void withdraw(BigDecimal amount){
+        if (amount == null || amount.signum() <= 0 ) throw new IllegalArgumentException("Tutar Pozitif olmalı");
+        if (balance.compareTo(amount) < 0 ) throw new InsufficientBalanceException("Yetersiz Bakiye");
+
+        balance = balance.subtract(amount);
+
     }
 }
