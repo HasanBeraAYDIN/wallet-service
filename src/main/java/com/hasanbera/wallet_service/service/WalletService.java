@@ -1,6 +1,7 @@
 package com.hasanbera.wallet_service.service;
 
 import com.hasanbera.wallet_service.dto.CreateWalletRequest;
+import com.hasanbera.wallet_service.dto.TransferResponse;
 import com.hasanbera.wallet_service.dto.WalletResponse;
 import com.hasanbera.wallet_service.entity.User;
 import com.hasanbera.wallet_service.entity.Wallet;
@@ -53,6 +54,25 @@ public class WalletService {
                 .orElseThrow(() -> new ResourceNotFoundException("Cüzdan bulunamadı"));
         wallet.withdraw(amount);
         return WalletResponse.from(wallet);
+    }
+    @Transactional
+    public TransferResponse transfer(Long fromId, Long toId, BigDecimal amount) {
+        if (fromId.equals(toId)) {
+            throw new IllegalArgumentException("Aynı cüzdana transfer yapılamaz");
+        }
+
+        Wallet from = walletRepository.findById(fromId)
+                .orElseThrow(() -> new ResourceNotFoundException("Gönderen cüzdan bulunamadı"));
+        Wallet to = walletRepository.findById(toId)
+                .orElseThrow(() -> new ResourceNotFoundException("Alıcı cüzdan bulunamadı"));
+
+        from.withdraw(amount);
+        to.deposit(amount);
+
+        return new TransferResponse(
+                from.getId(), from.getBalance(),
+                to.getId(), to.getBalance(),
+                amount);
     }
 
 }
