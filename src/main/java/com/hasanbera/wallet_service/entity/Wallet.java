@@ -57,6 +57,7 @@ public class Wallet {
     }
 
     public void deposit(BigDecimal amount){
+        if (amount == null || amount.signum() <= 0 ) throw new IllegalArgumentException("Tutar Pozitif olmalı");
         balance = balance.add(amount);
     }
 
